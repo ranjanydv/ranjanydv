@@ -32,6 +32,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Trim excess top padding on snake SVGs
+        run: |
+          sed -i 's/viewBox="-16 -32 880 192" width="880" height="192"/viewBox="-16 -18 880 178" width="880" height="178"/g' dist/github-snake.svg dist/github-snake-dark.svg
+
       - name: Deploy to Output Branch
         uses: peaceiris/actions-gh-pages@v4
         with:
