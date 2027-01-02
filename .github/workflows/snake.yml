@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Generate GitHub Contributions Snake Animations
         uses: Platane/snk@v3
@@ -34,12 +34,15 @@ jobs:
 
       - name: Trim excess top padding on snake SVGs
         run: |
-          sed -i 's/viewBox="-16 -32 880 192" width="880" height="192"/viewBox="-16 -18 880 178" width="880" height="178"/g' dist/github-snake.svg dist/github-snake-dark.svg
+          mkdir -p dist-trimmed
+          for f in dist/*.svg; do
+            sed 's/viewBox="-16 -32 880 192" width="880" height="192"/viewBox="-16 -18 880 178" width="880" height="178"/g' "$f" > "dist-trimmed/$(basename "$f")"
+          done
 
       - name: Deploy to Output Branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./dist-trimmed
           publish_branch: output
           commit_message: "Update snake animation [skip ci]"
